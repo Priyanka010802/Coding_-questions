@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>document</title>
+    <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+</head>
+<body>
+    <h1> All Questions </h1>
+    
+    <script>
+        
+
+        
+        
+        // 1. Find Duplicates 
+        let arr = [1,2,3,2,4,1];
+        const duplicates = arr.filter((item, index) => arr.indexOf(item) !== index);
+        console.log('Duplicates:', duplicates); 
+
+
+
+
+        // 2. Remove Duplicates 
+        let arr1 = [1, 2, 2, 3, 4, 4];
+        const unique = [...new Set(arr1)];
+        console.log('Unique:', unique); 
+        
+
+
+
+        // 3. Max Number 
+        let arr2 = [10, 50, 30, 90, 40];
+        const max = Math.max(...arr2);
+        console.log('Max:', max); 
+        
+
+
+
+        // 4. Sum Array 
+        let arr3 = [1, 2, 3, 4];
+        const sum = arr3.reduce((acc, num) => acc + num, 0);
+        console.log('Sum:', sum); 
+        
+
+
+        // 5. Flatten Array 
+        let arr4 = [1, [2, [3, 4]], 5];
+        const flat = arr4.flat(Infinity);
+        console.log('Flat:', flat); 
+        
+
+
+        // 6. Second Largest 
+        let arr5 = [10, 40, 20, 30];
+        let first = -Infinity, second = -Infinity;
+        arr5.forEach(num => {
+            if (num > first) [second, first] = [first, num];
+            else if (num > second && num < first) second = num;
+        });
+        console.log('2nd Largest:', second); 
+        
+
+
+
+        // 7. Count Occurrences 
+        let arr6 = ["a", "b", "a", "c", "b", "a"];
+        const counts = arr6.reduce((acc, item) => {
+            acc[item] = (acc[item] || 0) + 1;
+            return acc;
+        }, {});
+        console.log('Counts:', counts); 
+
+
+
+        // 8. Reverse String 
+        let str = "speedup";
+        const rev = str.split('').reverse().join('');
+        console.log('Reversed:', rev); 
+
+
+
+        // 9. API Calls
+
+
+        async function axiosData() {
+            try {
+                const { data } = await axios.get('https://dummyjson.com/users');
+                console.log('Users:', data.users.length); 
+                document.getElementById('output').innerHTML += `<p>✅ Users: ${data.users.length}</p>`;
+            } catch(err) {
+                console.error('API Error:', err);
+            }
+        }
+
+    
+    </script>
+</body>
+</html>
